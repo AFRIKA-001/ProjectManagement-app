@@ -1,14 +1,24 @@
 export default function SideBar(){
     return(
         <>
-     <div>
 
-
-
-
-
-
-     </div> 
+       
+     <aside className="h-screen min-w-52 bg-slate-800  md:w-64" >
+ <h1 className=" text-white text-3xl text-center ">Your Projects</h1>
+       <div>
+  <button 
+  className=" text-xl  hover:text-stone-100 hover:bg-slate-400  mt-8 rounded font-bold md:w-64 active:bg-slate-500"> 
+    +add project
+  </button>
+ <button className="text-xl hover:text-stone-100 hover:bg-slate-400 opacity-100 mt-6 md:w-64 rounded font-bold active:bg-slate-500">
+    learning react
+ </button>
+<button className="text-xl  hover:text-stone-100 hover:bg-slate-400 opacity-100 mt-6  md:w-64 rounded font-bold active:bg-slate-500">
+    master react
+</button>
+</div>
+     </aside> 
+    
         </>
 
     );
