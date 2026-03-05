@@ -6,20 +6,20 @@ export default function NewProject({ onAdd }) {
     const title = useRef();
     const description = useRef();
     const dueDate = useRef();
-  
-    function handleSave() {
-          const  enteredTitle = title.current.value;
-           const enteredDescription = description.current.value;
-            const enteredDate = dueDate.current.value;
 
-                onAdd({
+    function handleSave() {
+        const enteredTitle = title.current.value;
+        const enteredDescription = description.current.value;
+        const enteredDate = dueDate.current.value;
+
+        onAdd({
 
             title: enteredTitle,
             description: enteredDescription,
             dueDate: enteredDate
 
         });
-       
+
     }
 
 
