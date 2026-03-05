@@ -16,30 +16,28 @@ function App() {
     }));
 
   }
+  console.log(projectState);
+function handleAddProject (projectData){
+  setProjectState(prevState =>{
+    const newProject={
+      ...projectData,
+      id:Math.random()
 
+    }
+    return{
+   ...prevState,
+   project:[...prevState.projects,newProject]
+
+  }});
+
+}
   
-//   function handleAddProject(projectData){
-// setProjectState(prevState =>{
-//   const newProject ={
-// ...projectData,
-// id:Math.random()
 
-//   }
-//   return{
-// ...prevState,
-// project:[...prevState.projects,newProject]
-
-//   };
-// });
-
-// }
-
-//   }
   let content;
   if(projectState.selectedProjectId===undefined){
     content= <NoProjectSelected onSelectedProject={handleProjectSelect}/>
   }else if(projectState.selectedProjectId===null){
-    content=<NewProject  />
+    content=<NewProject onAdd={handleAddProject} />
   }
   return (
 
