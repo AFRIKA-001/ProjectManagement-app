@@ -28,13 +28,14 @@ export default function NewProject({ onAdd }) {
             <div className="w-[35rem] h-[30rem] bg-slate-800 p-8 sm:w-[25] ">
                 <menu className="flex items-center justify-end gap-4 mt-8" >
                     <li>
-                        <button
-                            onClick={handleSave}
-                            className="flex h-1/2 rounded-md active:bg-stone-400 hover:bg-slate-950 bg-black text-white hover:text-stone-50 font-bold text-xl">
-                            Save
-                        </button>
+                       
                     </li>
                     <li><button className="flex h-1/2  active:bg-stone-400 hover:bg-slate-300 hover:text-stone-50 font-bold text-xl flex-1">Cancel</button></li>
+                     <button
+                            onClick={handleSave}
+                            className="flex h-1/2 w-[4rem] rounded-md active:bg-stone-400 hover:bg-slate-950 bg-black text-white hover:text-stone-50 font-bold justify-center text-xl">
+                            Save
+                        </button>
                 </menu>
                 <div>
                     <Input ref={title} label="Title" />

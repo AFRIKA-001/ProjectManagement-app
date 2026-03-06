@@ -19,14 +19,16 @@ function App() {
   console.log(projectState);
   function handleAddProject(projectData) {
     setProjectState(prevState => {
+      const project = Math.floor(Math.random() * 10);
       const newProject = {
         ...projectData,
-        id: Math.random()
-
+        id: project
       }
       return {
         ...prevState,
+          selectedProjectId:undefined,
         project: [...prevState.projects, newProject]
+      
 
       }
     });
@@ -47,7 +49,7 @@ function App() {
 
 
       <main className="h-screen flex gap-8 w-full ">
-        <SideBar onSelectedProject={handleProjectSelect} />
+        <SideBar onSelectedProject={handleProjectSelect} project={projectState.projects}/>
         {content}
 
       </main>
