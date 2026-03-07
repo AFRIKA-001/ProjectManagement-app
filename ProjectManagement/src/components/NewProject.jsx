@@ -1,11 +1,12 @@
 import Input from "./Input.jsx";
 import { useRef } from "react";
-
+import Modal from "./Modal.jsx";
 
 export default function NewProject({ onAdd }) {
     const title = useRef();
     const description = useRef();
     const dueDate = useRef();
+    const modal = useRef();
 
     function handleSave() {
         const enteredTitle = title.current.value;
@@ -17,7 +18,8 @@ export default function NewProject({ onAdd }) {
     
     ){
         //return error modal here
-
+       modal.current.open();
+       return;
     }
         onAdd({
 
@@ -28,14 +30,16 @@ export default function NewProject({ onAdd }) {
         });
 
     }
-    function handlecancel(){
-
-    }
-
-
+  
     return (
+    
         <>
-            <div className="w-[35rem] h-[30rem] bg-slate-800 p-8 sm:w-[25] ">
+        <Modal ref={modal}>
+            <h1>Invalid Input!</h1>
+            <p>Fill the required fields please</p>
+
+        </Modal>
+            <div className="w-[35rem] h-[25rem] bg-slate-800 p-4 sm:w-[25] ">
                 <menu className="flex items-center justify-end gap-4 mt-8" >
                     <li>
                        
