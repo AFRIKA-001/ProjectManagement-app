@@ -5,7 +5,7 @@ export default function SideBar({ onSelectedProject, projects ,title}) {
         <>
 
 
-            <aside className="h-screen max-w-[15rem] bg-slate-800  md:w-72" >
+            <aside className="h-screen max-w-[20rem] bg-slate-800  md:w-72" >
                 <h1 className=" text-white text-3xl text-center ">Your Projects</h1>
                 <div>
                     <button
