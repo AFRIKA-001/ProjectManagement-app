@@ -1,36 +1,30 @@
-import {createPortal } from "react-dom";
-import {forwardRef , useImperativeHandle,useRef} from "react";
+import { createPortal } from "react-dom";
+import { forwardRef, useImperativeHandle, useRef } from "react";
 
 
-const Modal=forwardRef (function Modal({children},ref){
+const Modal = forwardRef(function Modal({ children }, ref) {
     const dialog = useRef();
-    useImperativeHandle(ref, ()=>{
-       
-        return{
+    useImperativeHandle(ref, () => {
 
-
-            open(){
-             dialog.current.showModal();
+        return {
+            open() {
+                dialog.current.showModal();
             }
         }
 
     })
-    return(
+    return (
 
+        createPortal(
+            <dialog ref={dialog}  className=" h-[15rem] w-[40rem] bg-slate-200">
+                {children}
+                <form className="flex justify-end pt-[5rem]" method="dialog">
+                    <button className="text-xl h-[2rem] w-[4rem]  rounded-sm  hover:bg-stone-900 hover:text-white active:bg-slate-600 ">Close</button>
+                </form>
+            </dialog>,
+            document.getElementById('modal-root')
 
-
-
-
-createPortal(
-    <dialog ref={dialog}>
-   {children}
-    <form method="dialog">
-        <button>Close</button>
-    </form>
-    </dialog>,
-    document.getElementById('modal-root')
-   
-)
+        )
     )
 });
 export default Modal;
