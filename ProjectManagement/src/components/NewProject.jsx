@@ -11,7 +11,14 @@ export default function NewProject({ onAdd }) {
         const enteredTitle = title.current.value;
         const enteredDescription = description.current.value;
         const enteredDate = dueDate.current.value;
+     if(enteredTitle.trim()===''||
+     enteredDescription.trim()===''||
+     enteredDate.trim()===''
+    
+    ){
+        //return error modal here
 
+    }
         onAdd({
 
             title: enteredTitle,
@@ -19,6 +26,9 @@ export default function NewProject({ onAdd }) {
             dueDate: enteredDate
 
         });
+
+    }
+    function handlecancel(){
 
     }
 
