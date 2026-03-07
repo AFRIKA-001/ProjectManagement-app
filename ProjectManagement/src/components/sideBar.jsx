@@ -1,6 +1,6 @@
 import { list } from "postcss";
 
-export default function SideBar({ onSelectedProject, project }) {
+export default function SideBar({ onSelectedProject, projects ,title}) {
     return (
         <>
 
@@ -19,7 +19,7 @@ export default function SideBar({ onSelectedProject, project }) {
                     </button> */}
 
                     <ul>
-                        {project.map((project) => (
+                        {projects.map((project) => (
                             <li key={project.id}>
                                 <button className="text-xl hover:text-stone-100 hover:bg-slate-400 opacity-100 mt-6 md:w-64 rounded font-bold active:bg-slate-500">
                                     {project.title}

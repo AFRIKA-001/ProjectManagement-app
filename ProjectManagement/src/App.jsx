@@ -7,7 +7,7 @@ import NoProjectSelected from "./components/noProjectSelected";
 function App() {
   const [projectState, setProjectState] = useState({
     selectedProjectId: undefined,
-    projects: []
+    project: []
   });
   function handleProjectSelect() {
     setProjectState(prevState => ({
@@ -19,15 +19,15 @@ function App() {
   console.log(projectState);
   function handleAddProject(projectData) {
     setProjectState(prevState => {
-      const project = Math.floor(Math.random() * 10);
+      const projectId = Math.floor(Math.random() * 10);
       const newProject = {
         ...projectData,
-        id: project
+        id: projectId
       }
       return {
         ...prevState,
           selectedProjectId:undefined,
-        project: [...prevState.projects, newProject]
+        project: [...prevState.project, newProject]
       
 
       }
@@ -49,7 +49,7 @@ function App() {
 
 
       <main className="h-screen flex gap-8 w-full ">
-        <SideBar onSelectedProject={handleProjectSelect} project={projectState.projects}/>
+        <SideBar onSelectedProject={handleProjectSelect} projects={projectState.project}/>
         {content}
 
       </main>
