@@ -35,8 +35,8 @@ export default function NewProject({ onAdd }) {
     
         <>
         <Modal ref={modal}>
-            <h1>Invalid Input!</h1>
-            <p>Fill the required fields please</p>
+            <h1 className="text-3xl text-center text-bold font-mono py-6">Invalid Input!</h1>
+            <p className="text-xl text-center font-bold font-mono ">Fill the required fields please</p>
 
         </Modal>
             <div className="w-[35rem] h-[25rem] bg-slate-800 p-4 sm:w-[25] ">
